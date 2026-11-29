@@ -9,6 +9,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const invalid = (field: string, message: string) => NextResponse.json({ code: 'VALIDATION', field, message }, { status: 422 })
 const oneLine = (s: string) => s.replace(/[\r\n\t]+/g, ' ').trim()
+const escapeHtml = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
 export async function POST(req: Request) {
   let data: Record<string, unknown>
@@ -49,12 +50,15 @@ export async function POST(req: Request) {
     'נשלח מהטופס בעמוד צור קשר ב-hiro.co.il. אפשר להשיב ישירות למייל הזה.',
   ].filter(l => l !== null).join('\n')
 
+  // HTML part so Gmail shows the Hebrew right-to-left; text part stays as the fallback
+  const html = `<div dir="rtl" style="text-align:right;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;white-space:pre-wrap">${escapeHtml(text)}</div>`
+
   let res: Response
   try {
     res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: FROM, to: [TO], reply_to: email, subject: `פנייה חדשה מהאתר: ${name}`, text }),
+      body: JSON.stringify({ from: FROM, to: [TO], reply_to: email, subject: `פנייה חדשה מהאתר: ${name}`, text, html }),
       signal: AbortSignal.timeout(15000),
     })
   } catch {
