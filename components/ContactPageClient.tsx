@@ -99,6 +99,7 @@ export function ContactPageClient() {
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '1.25rem',
+                position: 'relative',
               }}
             >
               {/* honeypot: real users never see or fill this */}
