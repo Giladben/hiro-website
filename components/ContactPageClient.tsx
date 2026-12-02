@@ -32,22 +32,33 @@ export function ContactPageClient() {
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [message, setMessage] = useState('')
-  const [sent, setSent] = useState(false)
+  const [website, setWebsite] = useState('') // honeypot
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [error, setError] = useState('')
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    const subject = encodeURIComponent(`פנייה חדשה מהאתר — ${name || 'ללא שם'}`)
-    const bodyLines = [
-      `שם: ${name}`,
-      `דוא"ל: ${email}`,
-      phone ? `טלפון: ${phone}` : null,
-      '',
-      'הודעה:',
-      message,
-    ].filter(Boolean)
-    const body = encodeURIComponent(bodyLines.join('\n'))
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`
-    setSent(true)
+    if (status === 'sending') return
+    setStatus('sending')
+    setError('')
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, phone, message, website }),
+      })
+      if (res.ok) {
+        setStatus('sent')
+        setName(''); setEmail(''); setPhone(''); setMessage('')
+        return
+      }
+      const reply = await res.json().catch(() => ({})) as { code?: string; message?: string }
+      setError(res.status === 422 && reply.message ? reply.message : '')
+      setStatus('error')
+    } catch {
+      setError('')
+      setStatus('error')
+    }
   }
 
   return (
@@ -88,8 +99,15 @@ export function ContactPageClient() {
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '1.25rem',
+                position: 'relative',
               }}
             >
+              {/* honeypot: real users never see or fill this */}
+              <div aria-hidden="true" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)', opacity: 0, pointerEvents: 'none' }}>
+                <label htmlFor="contact-website">אתר</label>
+                <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)} />
+              </div>
+
               <div>
                 <label htmlFor="contact-name" style={labelStyle}>שם מלא</label>
                 <input
@@ -143,6 +161,7 @@ export function ContactPageClient() {
 
               <button
                 type="submit"
+                disabled={status === 'sending'}
                 style={{
                   background: 'var(--p600)',
                   color: '#fff',
@@ -151,23 +170,35 @@ export function ContactPageClient() {
                   borderRadius: 10,
                   fontSize: '1rem',
                   fontWeight: 700,
-                  cursor: 'pointer',
+                  cursor: status === 'sending' ? 'wait' : 'pointer',
+                  opacity: status === 'sending' ? 0.7 : 1,
                   fontFamily: 'inherit',
                   transition: 'background 0.2s',
                 }}
                 onMouseEnter={e => (e.currentTarget.style.background = 'var(--p400)')}
                 onMouseLeave={e => (e.currentTarget.style.background = 'var(--p600)')}
               >
-                שליחה
+                {status === 'sending' ? 'שולח…' : 'שליחה'}
               </button>
 
-              <p role="status" aria-live="polite" style={{ fontSize: '0.85rem', color: 'var(--text2)', textAlign: 'center', minHeight: '1.2rem' }}>
-                {sent && 'נפתח עבורך חלון דוא"ל עם הפנייה — אם הוא לא נפתח, אפשר לכתוב ישירות ל-' + CONTACT_EMAIL}
+              <p role="status" aria-live="polite" style={{ fontSize: '0.9rem', color: 'var(--text)', fontWeight: 700, textAlign: 'center', minHeight: '1.2rem', margin: 0 }}>
+                {status === 'sent' && 'תודה! הפנייה התקבלה ונחזור אליכם בהקדם.'}
               </p>
+              {status === 'error' && (
+                <p role="alert" style={{ fontSize: '0.9rem', color: 'var(--text)', textAlign: 'center', margin: 0, lineHeight: 1.6 }}>
+                  {error || 'לא הצלחנו לשלוח את הפנייה.'}{' '}
+                  {!error && (
+                    <>
+                      אפשר לנסות שוב, או לכתוב לנו ישירות ל-
+                      <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'var(--p600)', fontWeight: 700, textDecoration: 'none' }}>{CONTACT_EMAIL}</a>
+                    </>
+                  )}
+                </p>
+              )}
             </form>
 
             <p style={{ fontSize: '0.8rem', color: 'var(--text2)', textAlign: 'center', marginTop: '1.5rem', lineHeight: 1.6 }}>
-              הטופס פותח חלון דוא&quot;ל מוכן מראש עם הפרטים שמילאתם — האתר אינו שומר את הפנייה בשרת.
+              הפרטים שתמלאו נשלחים אלינו בדוא&quot;ל ומשמשים רק כדי לחזור אליכם בנוגע לפנייה. האתר אינו שומר אותם.
             </p>
           </div>
         </section>
