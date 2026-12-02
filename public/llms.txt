@@ -39,4 +39,5 @@ Each field, city and region has its own page with the live open jobs, at /jobs/<
 - [ATS and CRM for placement agencies](https://hiro.co.il/blog/maarechet-ats-crm-lehevrot-hasama): what to check before choosing, in Hebrew
 - [Candidate management system for placement agencies](https://hiro.co.il/blog/maarechet-nihul-moamadim-lehevrot-hasama): how to keep a candidate pool that doesn't go stale, and what to check before choosing, in Hebrew
 - [Screening CVs fast with AI](https://hiro.co.il/blog/sinun-korot-chaim-ai-lemegaysim): a guide for recruiters and placement agencies (steps, common mistakes, checklist), in Hebrew
+- [Recruitment KPIs for placement agencies](https://hiro.co.il/blog/madadei-giyus-kpi-lehevrot-hasama): 8 metrics to track every month, each with a formula and a worked example, in Hebrew
 - [Contact / book a demo](https://hiro.co.il/contact): info@hiro.co.il
