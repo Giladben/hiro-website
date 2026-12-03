@@ -56,6 +56,32 @@ export function BlogLayout({ post }: { post: BlogPost }) {
                     {p}
                   </p>
                 ))}
+                {s.table && (
+                  <div style={{ overflowX: 'auto', margin: '0.5rem 0 0.85rem', border: '1px solid var(--line)', borderRadius: 10 }}>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.92rem', color: 'var(--text2)', lineHeight: 1.6 }}>
+                      <thead>
+                        <tr>
+                          {s.table.headers.map(h => (
+                            <th key={h} scope="col" style={{ textAlign: 'start', padding: '0.6rem 0.75rem', background: 'var(--bg-alt)', color: 'var(--text)', fontWeight: 700, borderBottom: '1px solid var(--line)', whiteSpace: 'nowrap' }}>
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {s.table.rows.map(r => (
+                          <tr key={r.join('|')}>
+                            {r.map((c, i) => (
+                              <td key={i} style={{ padding: '0.55rem 0.75rem', borderBottom: '1px solid var(--line)', verticalAlign: 'top', minWidth: i === 0 ? 120 : 160, fontWeight: i === 0 ? 600 : 400, color: i === 0 ? 'var(--text)' : undefined }}>
+                                {c}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
                 {s.bullets && (
                   <ul style={{ listStyle: 'none', padding: 0, margin: '0.75rem 0 0', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                     {s.bullets.map(b => (
