@@ -14,7 +14,7 @@ export default function JobsError({ unstable_retry }: { error: Error & { digest?
           <div className={s.emptyCtas}>
             <button type="button" className="btn btn-ghost" onClick={() => unstable_retry()}>לנסות שוב</button>
             <Link href="/" className="btn btn-ghost">לדף הבית</Link>
-            <a href="https://app.hiro.co.il" className="btn btn-primary">פתיחת פרופיל בחינם</a>
+            <a href="https://app.hiro.co.il/candidate-portal/signup" className="btn btn-primary">פתיחת פרופיל בחינם</a>
           </div>
         </div>
       </div>

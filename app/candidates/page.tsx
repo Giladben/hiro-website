@@ -75,7 +75,7 @@ export default function CandidatesPage() {
                 ונותנת לך לנהל יותר מכיוון מקצועי אחד בלי לבלבל בין הגרסאות.
               </p>
               <div className={s.ctas}>
-                <a href="https://app.hiro.co.il" className="btn btn-primary">הרשמה בחינם <span className="arr" aria-hidden="true">←</span></a>
+                <a href="https://app.hiro.co.il/candidate-portal/signup" className="btn btn-primary">הרשמה בחינם <span className="arr" aria-hidden="true">←</span></a>
                 <a href="#features" className="btn btn-ghost">מה מקבלים</a>
               </div>
             </div>
@@ -153,7 +153,7 @@ export default function CandidatesPage() {
               <div>
                 <p>בחינם למועמדים. בלי כרטיס אשראי.</p>
                 <div className={s.ctas}>
-                  <a href="https://app.hiro.co.il" className={`btn ${s.ctaBtn}`}>הרשמה בחינם <span className="arr" aria-hidden="true">←</span></a>
+                  <a href="https://app.hiro.co.il/candidate-portal/signup" className={`btn ${s.ctaBtn}`}>הרשמה בחינם <span className="arr" aria-hidden="true">←</span></a>
                   <a href="/recruiters" className={`btn btn-ghost ${s.ctaGhost}`}>אני מגייס/ת</a>
                 </div>
               </div>
