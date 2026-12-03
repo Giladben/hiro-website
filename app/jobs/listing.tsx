@@ -113,7 +113,7 @@ export async function JobsListing({ q, tax }: { q: JobsQuery; tax: Taxonomy }) {
                     <p>אפשר להסיר חלק מהסינונים, או לפתוח פרופיל ב-Hiro ולקבל התראה כשתעלה משרה מתאימה.</p>
                     <div className={s.emptyCtas}>
                       <Link href="/jobs" className="btn btn-ghost">ניקוי החיפוש</Link>
-                      <a href="https://app.hiro.co.il" className="btn btn-primary">פתיחת פרופיל בחינם</a>
+                      <a href="https://app.hiro.co.il/candidate-portal/signup" className="btn btn-primary">פתיחת פרופיל בחינם</a>
                     </div>
                   </div>
                 )}
@@ -126,7 +126,7 @@ export async function JobsListing({ q, tax }: { q: JobsQuery; tax: Taxonomy }) {
                   <b>לא מוצאים? שהמשרות ימצאו אתכם.</b>
                   <p>פרופיל ב-Hiro נראה למגייסים שמחפשים בדיוק אתכם, ומרכז את כל ההגשות שלכם במקום אחד.</p>
                 </div>
-                <a href="https://app.hiro.co.il" className="btn btn-primary">פתיחת פרופיל בחינם <span className="arr" aria-hidden="true">←</span></a>
+                <a href="https://app.hiro.co.il/candidate-portal/signup" className="btn btn-primary">פתיחת פרופיל בחינם <span className="arr" aria-hidden="true">←</span></a>
               </aside>
 
               {facts && (
