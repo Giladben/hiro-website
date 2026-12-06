@@ -28,11 +28,11 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!jobsEnabled) return {}
   const { facts } = await load()
   // No count in the title: it changes all the time and a small number looks thin in results
-  const title = 'דרושים מלקטים ומלקטות: עבודה בליקוט במחסנים ובמרכזי הפצה'
-  const extras = [facts.hasNoExperience && 'גם ללא ניסיון', facts.hasShifts && 'גם במשמרות'].filter(Boolean).join(', ')
+  const title = facts.hasNoExperience ? 'דרושים מלקטים ומלקטות: עבודה בליקוט, גם ללא ניסיון' : 'דרושים מלקטים ומלקטות: עבודה בליקוט במחסנים ובמרכזי הפצה'
+  const extras = [facts.hasNoExperience && 'ללא ניסיון', facts.hasShifts && 'במשמרות'].filter(Boolean).join(' ו')
   const description = facts.n
-    ? `${facts.n === 1 ? 'משרת ליקוט פתוחה אחת' : `${facts.n} משרות ליקוט פתוחות`} במחסנים ובמרכזי הפצה${extras ? `, ${extras}` : ''}. מה עושים מלקטים, שכר ומשמרות מהמשרות עצמן, והגשה ישירה לצוות הגיוס ב-HirO.`
-    : 'משרות ליקוט במחסנים ובמרכזי הפצה ב-HirO: מה עושים מלקטים, שכר ומשמרות, והגשה ישירה לצוות הגיוס.'
+    ? `${facts.n === 1 ? 'משרת ליקוט פתוחה אחת' : `${facts.n} משרות ליקוט פתוחות`} במחסנים ובמרכזי הפצה${extras && facts.n > 1 ? `, חלקן ${extras}` : ''}. מה עושים מלקטים, שכר ושעות כפי שפורסמו בכל משרה, והגשה ישירה בחינם ב-HirO.`
+    : 'משרות ליקוט במחסנים ובמרכזי הפצה ב-HirO: מה עושים מלקטים, שכר ושעות כפי שפורסמו בכל משרה, והגשה ישירה בחינם.'
   return {
     title,
     description,
@@ -56,6 +56,8 @@ function breadcrumbLd(field?: { href: string; label: string }) {
 export default async function PickersPage() {
   if (!jobsEnabled) notFound()
   const { jobs, lx, facts } = await load()
+  // The page is rebuilt with the jobs catalog (every few minutes), so its render time is when the list was last checked
+  const updated = new Date()
 
   return (
     <>
@@ -85,6 +87,7 @@ export default async function PickersPage() {
           <section id="results" className={s.resultsCol} aria-labelledby="results-h" tabIndex={-1}>
             <div className={s.resultsBar}>
               <h2 id="results-h" className={s.count}>{jobs.length ? <><b>{jobs.length.toLocaleString('he-IL')}</b> משרות ליקוט פתוחות</> : 'אין כרגע משרות ליקוט פתוחות'}</h2>
+              <span className={s.updated}>עודכן <time dateTime={updated.toISOString()}>{updated.toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'Asia/Jerusalem' })}</time></span>
             </div>
             {jobs.length ? (
               <ol className={s.list}>
@@ -104,7 +107,7 @@ export default async function PickersPage() {
             <aside className={s.profileCta}>
               <div>
                 <b>לא מצאתם משרה מתאימה? תנו למשרות למצוא אתכם.</b>
-                <p>פרופיל ב-HirO נראה למגייסים שמחפשים בדיוק אתכם, ומרכז את כל ההגשות שלכם במקום אחד.</p>
+                <p>פרופיל ב-HirO גלוי למגייסים שמחפשים בדיוק אתכם, ומרכז את כל ההגשות שלכם במקום אחד.</p>
               </div>
               <a href="https://app.hiro.co.il/candidate-portal/signup" className="btn btn-primary">פתיחת פרופיל בחינם <span className="arr" aria-hidden="true">←</span></a>
             </aside>
@@ -117,7 +120,7 @@ export default async function PickersPage() {
                 {facts.faqs.map(f => (
                   <div key={f.q}>
                     <dt>{f.q}</dt>
-                    <dd>{f.a}{f.link && <> <Link className="link-u" href={f.link.href}>{f.link.label}</Link></>}</dd>
+                    <dd>{f.a}{f.link && <> <Link className="link-u" href={f.link.href}>{f.link.label} <span aria-hidden="true">←</span></Link></>}</dd>
                   </div>
                 ))}
               </dl>
