@@ -1,0 +1,117 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { Navbar } from '@/components/Navbar'
+import { Footer } from '@/components/Footer'
+import { AccessibilityWidget } from '@/components/AccessibilityWidget'
+import { JobCard } from '@/components/jobs/JobCard'
+import { labelsFrom } from '@/lib/jobs/labels'
+import { faqLd } from '@/lib/jobs/landing'
+import { PICKERS_PATH, pickerFacts, pickerJobs } from '@/lib/jobs/pickers'
+import { getTaxonomy, jobsEnabled, jobsSource, listAllMatching } from '@/lib/jobs/source'
+import s from '@/components/jobs/jobs.module.css'
+
+/* "דרושים מלקטים": the open picking jobs from every field, with a short FAQ for pickers. */
+
+// Same freshness as the jobs catalog it reads
+export const revalidate = 300
+
+async function load() {
+  const [all, tax] = await Promise.all([listAllMatching({}), getTaxonomy()])
+  const jobs = pickerJobs(all ?? [])
+  const lx = labelsFrom(tax)
+  return { jobs, lx, facts: pickerFacts(jobs, lx.category) }
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  if (!jobsEnabled) return {}
+  const { facts } = await load()
+  const title = facts.n >= 3 ? `דרושים מלקטים: ${facts.n} משרות ליקוט פתוחות` : 'דרושים מלקטים ומלקטות'
+  const description = facts.n
+    ? `דרושים מלקטים ומלקטות למחסנים ולמרכזי הפצה: ${facts.n === 1 ? 'משרה פתוחה אחת' : `${facts.n} משרות פתוחות`} עכשיו${facts.cities.length > 1 ? ` ב-${facts.cities.length} ערים` : ''}. מה עושה מלקט/ת, שכר ומשמרות, והגשה ישירה לצוות הגיוס ב-HirO.`
+    : 'משרות ליקוט למחסנים ולמרכזי הפצה ב-HirO: מה עושה מלקט/ת, שכר ומשמרות, והגשה ישירה לצוות הגיוס.'
+  return {
+    title,
+    description,
+    alternates: { canonical: PICKERS_PATH },
+    openGraph: { title, description, url: PICKERS_PATH, type: 'website', locale: 'he_IL', images: [{ url: '/images/og-image.png', width: 1200, height: 630, alt: title }] },
+    twitter: { card: 'summary_large_image', title, description, images: ['/images/og-image.png'] },
+    robots: { index: jobsSource === 'api' && facts.n >= 3, follow: true },
+  }
+}
+
+export default async function PickersPage() {
+  if (!jobsEnabled) notFound()
+  const { jobs, lx, facts } = await load()
+
+  return (
+    <>
+      <a href="#results" className="skip-link">דלג למשרות</a>
+      <AccessibilityWidget />
+      <Navbar />
+      <main id="main-content" tabIndex={-1} className={s.page}>
+        {jobsSource === 'fixtures' && (
+          <p className={s.previewBanner} role="note">תצוגה מקדימה: המשרות בעמוד הזה הן נתוני דוגמה, עד לחיבור ה-API של Hiro.</p>
+        )}
+        <header className={s.head}>
+          <div className="wrap">
+            <nav aria-label="פירורי לחם" className={s.crumbs}>
+              <Link href="/jobs">משרות</Link><span aria-hidden="true"> / </span>{facts.field ? <><Link href={facts.field.href}>{facts.field.label}</Link><span aria-hidden="true"> / </span></> : null}<span aria-current="page">מלקטים</span>
+            </nav>
+            <h1 className={s.h1}>דרושים מלקטים ומלקטות</h1>
+            <p className={s.lead}>{facts.intro}</p>
+            {facts.cities.length > 1 && (
+              <ul className={s.landingLinks} aria-label="ערים עם משרות ליקוט">
+                {facts.cities.slice(0, 8).map(c => <li key={c.name}><span className={s.cityChip}>{c.name} ({c.n})</span></li>)}
+              </ul>
+            )}
+          </div>
+        </header>
+
+        <div className={`wrap ${s.pickersCol}`}>
+          <section id="results" className={s.resultsCol} aria-labelledby="results-h" tabIndex={-1}>
+            <div className={s.resultsBar}>
+              <h2 id="results-h" className={s.count}>{jobs.length ? <><b>{jobs.length.toLocaleString('he-IL')}</b> משרות ליקוט פתוחות</> : 'אין כרגע משרות ליקוט פתוחות'}</h2>
+            </div>
+            {jobs.length ? (
+              <ol className={s.list}>
+                {jobs.map(j => <li key={j.id}><JobCard job={j} lx={lx} /></li>)}
+              </ol>
+            ) : (
+              <div className={s.empty}>
+                <b>משרות ליקוט חדשות עולות כל הזמן.</b>
+                <p>בינתיים אפשר לראות את כל משרות המחסן, או לפתוח פרופיל ב-Hiro ולקבל התראה כשתעלה משרה מתאימה.</p>
+                <div className={s.emptyCtas}>
+                  <Link href={facts.field?.href ?? '/jobs'} className="btn btn-ghost">{facts.field ? `לכל משרות ${facts.field.label}` : 'לכל המשרות'}</Link>
+                  <a href="https://app.hiro.co.il/candidate-portal/signup" className="btn btn-primary">פתיחת פרופיל בחינם</a>
+                </div>
+              </div>
+            )}
+
+            <aside className={s.profileCta}>
+              <div>
+                <b>לא מוצאים? שהמשרות ימצאו אתכם.</b>
+                <p>פרופיל ב-Hiro נראה למגייסים שמחפשים בדיוק אתכם, ומרכז את כל ההגשות שלכם במקום אחד.</p>
+              </div>
+              <a href="https://app.hiro.co.il/candidate-portal/signup" className="btn btn-primary">פתיחת פרופיל בחינם <span className="arr" aria-hidden="true">←</span></a>
+            </aside>
+
+            <section className={s.landing} aria-labelledby="faq-h">
+              <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqLd(facts.faqs) }} />
+              <h2 id="faq-h">שאלות נפוצות על עבודה בליקוט</h2>
+              <dl className={s.landingFaq}>
+                {facts.faqs.map(f => (
+                  <div key={f.q}>
+                    <dt>{f.q}</dt>
+                    <dd>{f.a}{f.link && <> <Link className="link-u" href={f.link.href}>{f.link.label}</Link></>}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          </section>
+        </div>
+      </main>
+      <Footer />
+    </>
+  )
+}

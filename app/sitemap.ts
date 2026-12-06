@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { blogPosts } from '@/lib/blog-posts'
 import { toHref } from '@/lib/jobs/query'
-import { jobsSource, listJobSlugs, listLandingQueries } from '@/lib/jobs/source'
+import { PICKERS_PATH, pickerJobs } from '@/lib/jobs/pickers'
+import { jobsSource, listAllMatching, listJobSlugs, listLandingQueries } from '@/lib/jobs/source'
 
 const SITE_URL = 'https://hiro.co.il'
 
@@ -35,6 +36,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { url: `${SITE_URL}/jobs`, changeFrequency: 'hourly', priority: 0.9 },
         // Landing pages (category / city / category × city) with 3+ open jobs.
         // Next writes <loc> as-is, so the & between params must be escaped here.
+        // Role page: listed once it has 3+ open picking jobs (the same bar as field/city pages)
+        ...(pickerJobs((await listAllMatching({}).catch(() => null)) ?? []).length >= 3 ? [{ url: `${SITE_URL}${PICKERS_PATH}`, changeFrequency: 'daily' as const, priority: 0.8 }] : []),
         ...(await listLandingQueries()).map(q => ({ url: `${SITE_URL}${toHref(q).replace(/&/g, '&amp;')}`, changeFrequency: 'daily' as const, priority: 0.8 })),
         ...(await listJobSlugs()).map(j => ({ url: `${SITE_URL}/jobs/${j.slug}`, lastModified: j.updatedAt, changeFrequency: 'daily' as const, priority: 0.8 })),
       ]

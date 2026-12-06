@@ -140,6 +140,12 @@ export async function JobsListing({ q, tax }: { q: JobsQuery; tax: Taxonomy }) {
                       <ul className={s.landingLinks}>{facts.top.links.map(l => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
                     </nav>
                   )}
+                  {facts.roles && (
+                    <nav aria-label="לפי תפקיד">
+                      <h3>לפי תפקיד</h3>
+                      <ul className={s.landingLinks}>{facts.roles.map(l => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
+                    </nav>
+                  )}
                   <h3>שאלות נפוצות</h3>
                   <dl className={s.landingFaq}>
                     {facts.faqs.map(f => (
