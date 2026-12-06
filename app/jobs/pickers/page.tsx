@@ -8,7 +8,7 @@ import { JobCard } from '@/components/jobs/JobCard'
 import { labelsFrom } from '@/lib/jobs/labels'
 import { toHref } from '@/lib/jobs/query'
 import { faqLd } from '@/lib/jobs/landing'
-import { PICKERS_PATH, pickerFacts, pickerJobs } from '@/lib/jobs/pickers'
+import { PICKERS_PATH, pickerFacts, pickerFieldFrom, pickerJobs } from '@/lib/jobs/pickers'
 import { getTaxonomy, jobsEnabled, jobsSource, listAllMatching } from '@/lib/jobs/source'
 import s from '@/components/jobs/jobs.module.css'
 
@@ -17,11 +17,19 @@ import s from '@/components/jobs/jobs.module.css'
 // Same freshness as the jobs catalog it reads
 export const revalidate = 300
 
+// Below this many picking jobs the page also lists the warehouse field's other open jobs, so it never runs dry
+const FEW = 3
+
 async function load() {
   const [all, tax] = await Promise.all([listAllMatching({}), getTaxonomy()])
   const jobs = pickerJobs(all ?? [])
   const lx = labelsFrom(tax)
-  return { jobs, lx, facts: pickerFacts(jobs, lx.category) }
+  const facts = pickerFacts(jobs, lx.category, pickerFieldFrom(tax))
+  const shown = new Set(jobs.map(j => j.id))
+  const more = jobs.length < FEW && facts.field
+    ? ((await listAllMatching({ category: [facts.field.slug] })) ?? []).filter(j => !shown.has(j.id)).slice(0, 10)
+    : []
+  return { jobs, more, lx, facts }
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,7 +47,8 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: { canonical: PICKERS_PATH },
     openGraph: { title, description, url: PICKERS_PATH, type: 'website', locale: 'he_IL', images: [{ url: '/images/og-image.png', width: 1200, height: 630, alt: title }] },
     twitter: { card: 'summary_large_image', title, description, images: ['/images/og-image.png'] },
-    robots: { index: jobsSource === 'api' && facts.n >= 3, follow: true },
+    // Indexed even with few or no picking jobs: the role FAQ stays useful and the page then shows the warehouse field's jobs
+    robots: { index: jobsSource === 'api', follow: true },
   }
 }
 
@@ -55,7 +64,7 @@ function breadcrumbLd(field?: { href: string; label: string }) {
 
 export default async function PickersPage() {
   if (!jobsEnabled) notFound()
-  const { jobs, lx, facts } = await load()
+  const { jobs, more, lx, facts } = await load()
   // The page is rebuilt with the jobs catalog (every few minutes), so its render time is when the list was last checked
   const updated = new Date()
 
@@ -75,6 +84,9 @@ export default async function PickersPage() {
             </nav>
             <h1 className={s.h1}>דרושים מלקטים ומלקטות</h1>
             <p className={s.lead}>{facts.intro}</p>
+            {facts.field && (
+              <p className={s.fieldLink}><Link className="link-u" href={facts.field.href}>לכל המשרות בתחום {facts.field.label} <span aria-hidden="true">←</span></Link></p>
+            )}
             {facts.cities.length > 1 && (
               <ul className={s.landingLinks} aria-label="ערים עם משרות ליקוט">
                 {facts.cities.slice(0, 8).map(c => <li key={c.slug}>{facts.field ? <Link href={toHref({ category: [facts.field.slug], city: [c.slug] })}>{c.name}</Link> : <span className={s.cityChip}>{c.name} ({c.n})</span>}</li>)}
@@ -93,7 +105,7 @@ export default async function PickersPage() {
               <ol className={s.list}>
                 {jobs.map(j => <li key={j.id}><JobCard job={j} lx={lx} /></li>)}
               </ol>
-            ) : (
+            ) : more.length ? null : (
               <div className={s.empty}>
                 <b>משרות ליקוט חדשות עולות כל הזמן.</b>
                 <p>בינתיים אפשר לראות את כל משרות המחסן, או לפתוח פרופיל ב-HirO ולקבל התראה כשתעלה משרה מתאימה.</p>
@@ -102,6 +114,18 @@ export default async function PickersPage() {
                   <a href="https://app.hiro.co.il/candidate-portal/signup" className="btn btn-primary">פתיחת פרופיל בחינם</a>
                 </div>
               </div>
+            )}
+
+            {more.length > 0 && facts.field && (
+              <section aria-labelledby="more-h" className={s.moreJobs}>
+                <div className={s.resultsBar}>
+                  <h2 id="more-h" className={s.count}>{jobs.length ? "עוד משרות פתוחות" : "משרות פתוחות"} בתחום {facts.field.label}</h2>
+                  <Link className="link-u" href={facts.field.href}>לכל המשרות <span aria-hidden="true">←</span></Link>
+                </div>
+                <ol className={s.list}>
+                  {more.map(j => <li key={j.id}><JobCard job={j} lx={lx} /></li>)}
+                </ol>
+              </section>
             )}
 
             <aside className={s.profileCta}>

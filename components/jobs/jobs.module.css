@@ -318,3 +318,5 @@
 .cityChip { display: inline-block; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 999px; font-size: .92rem; color: var(--text2); }
 .pickersCol { max-width: 860px; padding-bottom: 3rem; }
 .updated { font-size: .85rem; color: var(--text3); }
+.fieldLink { margin: 0 0 1.25rem; font-weight: 600; }
+.moreJobs { margin-top: 2.5rem; }

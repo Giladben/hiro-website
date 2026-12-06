@@ -6,7 +6,7 @@
 import { formatSalary, isNoExperience } from './labels'
 import type { Faq } from './landing'
 import { toHref } from './query'
-import type { JobSummary, Salary } from './types'
+import type { JobSummary, Salary, Taxonomy } from './types'
 
 export const PICKERS_PATH = '/jobs/pickers'
 
@@ -15,6 +15,20 @@ const PICK = /מלקט|ליקוט|ללקט|picker|picking/i
 
 export function isPicker(j: Pick<JobSummary, 'title' | 'teaser' | 'role'>) {
   return PICK.test(j.title) || PICK.test(j.role?.label ?? '') || PICK.test(j.teaser)
+}
+
+// The field pickers belong to in Hiro's catalog (today "מחסן"), matched by name so a renamed slug still works
+const FIELD = /מחסן|ליקוט|מלקט/
+
+export function isPickerField(label: string) {
+  return FIELD.test(label)
+}
+
+/** The warehouse/picking field from the taxonomy: the matching category with the most open jobs. */
+export function pickerFieldFrom(tax: Taxonomy) {
+  const cats = tax.clusters.flatMap(c => c.categories).filter(c => [c.label, ...(c.synonyms ?? [])].some(isPickerField))
+  const best = cats.sort((a, b) => b.count - a.count)[0]
+  return best ? { slug: best.slug, label: best.label, count: best.count } : undefined
 }
 
 /** Picker jobs first by title (the clearest matches), then newest first. */
@@ -48,17 +62,20 @@ export type PickerFacts = {
   faqs: Faq[]
 }
 
-export function pickerFacts(jobs: JobSummary[], categoryLabel: (slug: string) => string): PickerFacts {
+export function pickerFacts(jobs: JobSummary[], categoryLabel: (slug: string) => string, fallback?: { slug: string; label: string }): PickerFacts {
   const n = jobs.length
   const cities = topBy(jobs.flatMap(j => j.locations), l => l.cityName).map(c => ({ name: c.item.cityName, slug: c.item.citySlug, n: c.n }))
   const cat = topBy(jobs, j => j.category.slug || undefined)[0]
-  const field = cat ? { href: toHref({ category: [cat.item.category.slug] }), slug: cat.item.category.slug, label: categoryLabel(cat.item.category.slug) || cat.item.category.label } : undefined
+  // With picking jobs, the field most of them sit in; with none, the warehouse field from the taxonomy
+  const field = cat
+    ? { href: toHref({ category: [cat.item.category.slug] }), slug: cat.item.category.slug, label: categoryLabel(cat.item.category.slug) || cat.item.category.label }
+    : fallback && { href: toHref({ category: [fallback.slug] }), slug: fallback.slug, label: categoryLabel(fallback.slug) || fallback.label }
 
   const intro = n
     ? `כרגע יש ב-HirO ${count(n, 'משרה פתוחה אחת', 'משרות פתוחות')} למלקטים ולמלקטות`
       + (cities.length > 1 ? `, ב-${cities.length} ערים` : cities.length ? ` ב${cities[0].name}` : '')
       + '. ההגשה חינמית ונשלחת ישירות לצוות הגיוס של כל משרה.'
-    : 'כרגע אין ב-HirO משרות ליקוט פתוחות. משרות חדשות עולות כל הזמן.'
+    : `כרגע אין ב-HirO משרות ליקוט פתוחות. משרות חדשות עולות כל הזמן${field ? `, ובינתיים אפשר לראות את המשרות הפתוחות בתחום ${field.label}` : ''}.`
 
   const faqs: Faq[] = [
     {

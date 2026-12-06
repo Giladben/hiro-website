@@ -3,7 +3,7 @@
 // true and never needs editing. A question is left out when the data can't answer it.
 
 import { type Labels, formatSalary, isNoExperience } from './labels'
-import { PICKERS_PATH, isPicker } from './pickers'
+import { PICKERS_PATH, isPicker, isPickerField } from './pickers'
 import { toHref } from './query'
 import type { JobSummary, JobsQuery, Salary } from './types'
 
@@ -90,8 +90,10 @@ export function landingFacts(q: JobsQuery, jobs: JobSummary[], subject: string, 
     a: parts.length ? `כן: ${parts.map((p, i) => (i ? (/^\d/.test(String(p)) ? 'ו-' : 'ו') + p : p)).join(' ')}. שעות העבודה מפורטות בעמוד של כל משרה.` : 'כרגע אין כאן משרות במשמרות או במשרה חלקית. שעות העבודה מפורטות בעמוד של כל משרה.',
   })
 
-  // Role pages: link the pickers page from any field page where picking is a real share of the jobs
-  const roles = jobs.filter(isPicker).length >= 3 ? [{ href: PICKERS_PATH, label: 'דרושים מלקטים' }] : undefined
+  // Role pages: the pickers page is linked from the warehouse field (always, it's that field's role page)
+  // and from any other page where picking is a real share of the jobs
+  const inField = [...(q.category ?? []), ...(q.cluster ?? [])].some(v => isPickerField(lx.category(v)) || isPickerField(lx.cluster(v)))
+  const roles = inField || jobs.filter(isPicker).length >= 3 ? [{ href: PICKERS_PATH, label: 'דרושים מלקטים' }] : undefined
 
   return { heading: `על משרות ${subject}`, intro, top: topLinks, roles, faqs }
 }
