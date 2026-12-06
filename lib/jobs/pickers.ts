@@ -40,17 +40,19 @@ function topBy<T>(items: T[], key: (t: T) => string | undefined) {
 export type PickerFacts = {
   n: number
   intro: string
-  cities: { name: string; n: number }[]
+  cities: { name: string; slug: string; n: number }[]
   /** The field most picking jobs are filed under, for the "all warehouse jobs" link */
-  field?: { href: string; label: string }
+  field?: { href: string; slug: string; label: string }
+  hasNoExperience: boolean
+  hasShifts: boolean
   faqs: Faq[]
 }
 
 export function pickerFacts(jobs: JobSummary[], categoryLabel: (slug: string) => string): PickerFacts {
   const n = jobs.length
-  const cities = topBy(jobs.flatMap(j => j.locations), l => l.cityName).map(c => ({ name: c.item.cityName, n: c.n }))
+  const cities = topBy(jobs.flatMap(j => j.locations), l => l.cityName).map(c => ({ name: c.item.cityName, slug: c.item.citySlug, n: c.n }))
   const cat = topBy(jobs, j => j.category.slug || undefined)[0]
-  const field = cat ? { href: toHref({ category: [cat.item.category.slug] }), label: categoryLabel(cat.item.category.slug) || cat.item.category.label } : undefined
+  const field = cat ? { href: toHref({ category: [cat.item.category.slug] }), slug: cat.item.category.slug, label: categoryLabel(cat.item.category.slug) || cat.item.category.label } : undefined
 
   const intro = n
     ? `כרגע יש ב-HirO ${count(n, 'משרה פתוחה אחת', 'משרות פתוחות')} למלקטים ולמלקטות`
@@ -60,13 +62,13 @@ export function pickerFacts(jobs: JobSummary[], categoryLabel: (slug: string) =>
 
   const faqs: Faq[] = [
     {
-      q: 'מה עושה מלקט/ת במחסן?',
-      a: 'מלקט/ת אוסף/ת מוצרים מהמדפים לפי הזמנה, בודק/ת שהפריטים והכמויות נכונים ומכין/ה את ההזמנה למשלוח. במחסנים ממוחשבים עובדים עם מסופון, סורק ידני שמראה מה ללקט ומאיזה מיקום. העבודה פיזית: הליכה, עמידה והרמה לאורך המשמרת.',
+      q: 'מה עושים מלקטים במחסן?',
+      a: 'מלקטים ומלקטות אוספים מוצרים מהמדפים לפי הזמנה, בודקים שהפריטים והכמויות נכונים ומכינים את ההזמנה למשלוח. במחסנים ממוחשבים עובדים עם מסופון, סורק ידני שמראה מה ללקט ומאיזה מיקום. העבודה פיזית: הליכה, עמידה והרמה לאורך המשמרת.',
     },
     {
-      q: 'מה ההבדל בין מלקט/ת למחסנאי/ת?',
-      a: 'מחסנאי/ת אחראי/ת גם על קבלת סחורה, סידור, ספירות מלאי וניפוק. מלקט/ת מתמקד/ת בהכנת הזמנות. בחלק מהמשרות התפקידים משולבים, ולכן כדאי לקרוא את תיאור המשרה.',
-      ...(field && { link: { href: field.href, label: `לכל משרות ${field.label}` } }),
+      q: 'מה ההבדל בין מלקטים למחסנאים?',
+      a: 'מחסנאים אחראים גם על קבלת סחורה, סידור, ספירות מלאי וניפוק. מלקטים מתמקדים בהכנת הזמנות. בחלק מהמשרות התפקידים משולבים, ולכן כדאי לקרוא את תיאור המשרה.',
+      ...(field && { link: { href: field.href, label: `לכל המשרות בתחום ${field.label}` } }),
     },
   ]
 
@@ -76,9 +78,9 @@ export function pickerFacts(jobs: JobSummary[], categoryLabel: (slug: string) =>
   const same = paid.filter(j => j.salary!.period === period)
   if (period && same.length >= 2) {
     const range = formatSalary({ min: Math.min(...same.map(j => j.salary!.min ?? j.salary!.max!)), max: Math.max(...same.map(j => j.salary!.max ?? j.salary!.min!)), period, currency: 'ILS' } as Salary)
-    faqs.push({ q: 'כמה מרוויח/ה מלקט/ת?', a: `ב-${same.length} מהמשרות כאן פורסם שכר, בטווח של ${range}. בשאר המשרות השכר נקבע מול צוות הגיוס.` })
+    faqs.push({ q: 'כמה מרוויחים מלקטים?', a: `ב-${same.length} מהמשרות כאן פורסם שכר, בטווח של ${range}.${same.length < n ? ' בשאר המשרות השכר לא פורסם במודעה, ואפשר לברר אותו מול צוות הגיוס.' : ''}` })
   } else if (n) {
-    faqs.push({ q: 'כמה מרוויח/ה מלקט/ת?', a: 'ברוב המשרות כאן השכר לא פורסם, והוא נקבע מול צוות הגיוס. כשהשכר פורסם, הוא מופיע בכרטיס המשרה ובעמוד שלה.' })
+    faqs.push({ q: 'כמה מרוויחים מלקטים?', a: 'ברוב המשרות כאן השכר לא פורסם במודעה, ואפשר לברר אותו מול צוות הגיוס. כשהשכר פורסם, הוא מופיע בכרטיס המשרה ובעמוד שלה.' })
   }
 
   if (n) {
@@ -86,14 +88,14 @@ export function pickerFacts(jobs: JobSummary[], categoryLabel: (slug: string) =>
     faqs.push({
       q: 'אפשר לעבוד בליקוט בלי ניסיון?',
       a: noExp
-        ? `כן. ${noExp === 1 ? `משרה אחת מתוך ${n} מתאימה` : `${noExp} משרות מתוך ${n} מתאימות`} גם בלי ניסיון קודם, ועבודה עם מסופון לומדים בדרך כלל במקום.`
+        ? `כן. ${noExp === 1 ? `משרה אחת מתוך ${n} מתאימה` : `${noExp} מתוך ${n} המשרות כאן מתאימות`} גם בלי ניסיון קודם, ואת העבודה עם המסופון לומדים בדרך כלל במקום.`
         : 'כרגע המשרות כאן מבקשות ניסיון קודם במחסן. משרות חדשות עולות כל הזמן, וחלקן מתאימות גם בלי ניסיון.',
       ...(!noExp && { link: { href: toHref({ noExperience: true }), label: 'לכל המשרות ללא ניסיון' } }),
     })
 
     const shifts = jobs.filter(j => j.employmentType.includes('shifts')).length
     const part = jobs.filter(j => j.employmentType.includes('part_time')).length
-    const parts = [shifts && `${count(shifts, 'משרה אחת', 'משרות')} במשמרות`, part && `${count(part, 'משרה אחת', 'משרות')} במשרה חלקית`].filter(Boolean)
+    const parts = [shifts && (shifts === 1 ? 'משרה אחת במשמרות' : `${shifts} משרות במשמרות`), part && (part === 1 ? 'משרה חלקית אחת' : `${part} משרות חלקיות`)].filter(Boolean)
     faqs.push({
       q: 'יש משרות ליקוט במשמרות או במשרה חלקית?',
       a: parts.length
@@ -102,10 +104,16 @@ export function pickerFacts(jobs: JobSummary[], categoryLabel: (slug: string) =>
     })
   }
 
-  faqs.push({
-    q: 'צריך רישיון מלגזה כדי לעבוד בליקוט?',
-    a: 'לליקוט עצמו לא. יש משרות שמשלבות ליקוט עם עבודה על מלגזה, ובהן רישיון מלגזה בתוקף מופיע בדרישות המשרה.',
-  })
+  faqs.push(
+    {
+      q: 'צריך רישיון מלגזה כדי לעבוד בליקוט?',
+      a: 'לליקוט ידני לא. ליקוט בגובה עם כלי הרמה ועבודה על מלגזה דורשים רישיון או הסמכה, ובמשרות כאלה זה מופיע בדרישות.',
+    },
+    {
+      q: 'איך מגישים מועמדות, ומי המעסיק?',
+      a: 'נכנסים למשרה וממלאים את טופס ההגשה בעמוד שלה. ההגשה נשלחת ישירות לצוות הגיוס של המשרה. בכרטיס של כל משרה כתוב מי מפרסם אותה: חברה, או משרד גיוס שמגייס עבור חברה. אם המשרה דרך משרד גיוס, את צורת ההעסקה כדאי לברר מול צוות הגיוס.',
+    },
+  )
 
-  return { n, intro, cities, field, faqs }
+  return { n, intro, cities, field, faqs, hasNoExperience: jobs.some(isNoExperience), hasShifts: jobs.some(j => j.employmentType.includes('shifts')) }
 }

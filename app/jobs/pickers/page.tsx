@@ -6,6 +6,7 @@ import { Footer } from '@/components/Footer'
 import { AccessibilityWidget } from '@/components/AccessibilityWidget'
 import { JobCard } from '@/components/jobs/JobCard'
 import { labelsFrom } from '@/lib/jobs/labels'
+import { toHref } from '@/lib/jobs/query'
 import { faqLd } from '@/lib/jobs/landing'
 import { PICKERS_PATH, pickerFacts, pickerJobs } from '@/lib/jobs/pickers'
 import { getTaxonomy, jobsEnabled, jobsSource, listAllMatching } from '@/lib/jobs/source'
@@ -26,10 +27,12 @@ async function load() {
 export async function generateMetadata(): Promise<Metadata> {
   if (!jobsEnabled) return {}
   const { facts } = await load()
-  const title = facts.n >= 3 ? `דרושים מלקטים: ${facts.n} משרות ליקוט פתוחות` : 'דרושים מלקטים ומלקטות'
+  // No count in the title: it changes all the time and a small number looks thin in results
+  const title = 'דרושים מלקטים ומלקטות: עבודה בליקוט במחסנים ובמרכזי הפצה'
+  const extras = [facts.hasNoExperience && 'גם ללא ניסיון', facts.hasShifts && 'גם במשמרות'].filter(Boolean).join(', ')
   const description = facts.n
-    ? `דרושים מלקטים ומלקטות למחסנים ולמרכזי הפצה: ${facts.n === 1 ? 'משרה פתוחה אחת' : `${facts.n} משרות פתוחות`} עכשיו${facts.cities.length > 1 ? ` ב-${facts.cities.length} ערים` : ''}. מה עושה מלקט/ת, שכר ומשמרות, והגשה ישירה לצוות הגיוס ב-HirO.`
-    : 'משרות ליקוט למחסנים ולמרכזי הפצה ב-HirO: מה עושה מלקט/ת, שכר ומשמרות, והגשה ישירה לצוות הגיוס.'
+    ? `${facts.n === 1 ? 'משרת ליקוט פתוחה אחת' : `${facts.n} משרות ליקוט פתוחות`} במחסנים ובמרכזי הפצה${extras ? `, ${extras}` : ''}. מה עושים מלקטים, שכר ומשמרות מהמשרות עצמן, והגשה ישירה לצוות הגיוס ב-HirO.`
+    : 'משרות ליקוט במחסנים ובמרכזי הפצה ב-HirO: מה עושים מלקטים, שכר ומשמרות, והגשה ישירה לצוות הגיוס.'
   return {
     title,
     description,
@@ -38,6 +41,16 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: { card: 'summary_large_image', title, description, images: ['/images/og-image.png'] },
     robots: { index: jobsSource === 'api' && facts.n >= 3, follow: true },
   }
+}
+
+const SITE = 'https://hiro.co.il'
+function breadcrumbLd(field?: { href: string; label: string }) {
+  const items = [{ name: 'משרות', url: `${SITE}/jobs` }, ...(field ? [{ name: field.label, url: `${SITE}${field.href}` }] : []), { name: 'מלקטים', url: `${SITE}${PICKERS_PATH}` }]
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })),
+  }).replace(/</g, '\\u003c')
 }
 
 export default async function PickersPage() {
@@ -51,7 +64,7 @@ export default async function PickersPage() {
       <Navbar />
       <main id="main-content" tabIndex={-1} className={s.page}>
         {jobsSource === 'fixtures' && (
-          <p className={s.previewBanner} role="note">תצוגה מקדימה: המשרות בעמוד הזה הן נתוני דוגמה, עד לחיבור ה-API של Hiro.</p>
+          <p className={s.previewBanner} role="note">תצוגה מקדימה: המשרות בעמוד הזה הן נתוני דוגמה, עד לחיבור ה-API של HirO.</p>
         )}
         <header className={s.head}>
           <div className="wrap">
@@ -62,7 +75,7 @@ export default async function PickersPage() {
             <p className={s.lead}>{facts.intro}</p>
             {facts.cities.length > 1 && (
               <ul className={s.landingLinks} aria-label="ערים עם משרות ליקוט">
-                {facts.cities.slice(0, 8).map(c => <li key={c.name}><span className={s.cityChip}>{c.name} ({c.n})</span></li>)}
+                {facts.cities.slice(0, 8).map(c => <li key={c.slug}>{facts.field ? <Link href={toHref({ category: [facts.field.slug], city: [c.slug] })}>{c.name}</Link> : <span className={s.cityChip}>{c.name} ({c.n})</span>}</li>)}
               </ul>
             )}
           </div>
@@ -80,9 +93,9 @@ export default async function PickersPage() {
             ) : (
               <div className={s.empty}>
                 <b>משרות ליקוט חדשות עולות כל הזמן.</b>
-                <p>בינתיים אפשר לראות את כל משרות המחסן, או לפתוח פרופיל ב-Hiro ולקבל התראה כשתעלה משרה מתאימה.</p>
+                <p>בינתיים אפשר לראות את כל משרות המחסן, או לפתוח פרופיל ב-HirO ולקבל התראה כשתעלה משרה מתאימה.</p>
                 <div className={s.emptyCtas}>
-                  <Link href={facts.field?.href ?? '/jobs'} className="btn btn-ghost">{facts.field ? `לכל משרות ${facts.field.label}` : 'לכל המשרות'}</Link>
+                  <Link href={facts.field?.href ?? '/jobs'} className="btn btn-ghost">{facts.field ? `לכל המשרות בתחום ${facts.field.label}` : 'לכל המשרות'}</Link>
                   <a href="https://app.hiro.co.il/candidate-portal/signup" className="btn btn-primary">פתיחת פרופיל בחינם</a>
                 </div>
               </div>
@@ -90,14 +103,15 @@ export default async function PickersPage() {
 
             <aside className={s.profileCta}>
               <div>
-                <b>לא מוצאים? שהמשרות ימצאו אתכם.</b>
-                <p>פרופיל ב-Hiro נראה למגייסים שמחפשים בדיוק אתכם, ומרכז את כל ההגשות שלכם במקום אחד.</p>
+                <b>לא מצאתם משרה מתאימה? תנו למשרות למצוא אתכם.</b>
+                <p>פרופיל ב-HirO נראה למגייסים שמחפשים בדיוק אתכם, ומרכז את כל ההגשות שלכם במקום אחד.</p>
               </div>
               <a href="https://app.hiro.co.il/candidate-portal/signup" className="btn btn-primary">פתיחת פרופיל בחינם <span className="arr" aria-hidden="true">←</span></a>
             </aside>
 
             <section className={s.landing} aria-labelledby="faq-h">
               <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqLd(facts.faqs) }} />
+              <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbLd(facts.field) }} />
               <h2 id="faq-h">שאלות נפוצות על עבודה בליקוט</h2>
               <dl className={s.landingFaq}>
                 {facts.faqs.map(f => (
