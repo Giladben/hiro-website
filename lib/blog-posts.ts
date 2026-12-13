@@ -573,6 +573,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     related: [
+      { href: '/blog/mahi-maarechet-ats-madrich', label: 'מה זה מערכת ATS ואיך היא עובדת? המדריך המלא למגייסים' },
       { href: '/blog/madadei-giyus-kpi-lehevrot-hasama', label: 'מדדי גיוס (KPI) למגייסים ולחברות השמה: 13 מדדים ונוסחאות' },
       { href: '/recruiters', label: 'HirO למשרדי השמה ולחברות כוח אדם' },
       { href: '/blog/maarechet-ats-crm-lehevrot-hasama', label: 'מערכת ATS ו-CRM לחברות השמה וכוח אדם: מה לבדוק לפני שבוחרים' },
@@ -765,6 +766,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     related: [
+      { href: '/blog/mahi-maarechet-ats-madrich', label: 'מה זה מערכת ATS ואיך היא עובדת? המדריך המלא למגייסים' },
       { href: '/recruiters', label: 'HirO למשרדי השמה ולחברות כוח אדם' },
       { href: '/blog/madadei-giyus-kpi-lehevrot-hasama', label: 'מדדי גיוס (KPI) למגייסים ולחברות השמה: 13 מדדים ונוסחאות' },
       { href: '/blog/maarechet-nihul-moamadim-lehevrot-hasama', label: 'מערכת לניהול מועמדים לחברות השמה: איך מנהלים מאגר שלא מתיישן' },
@@ -827,6 +829,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     related: [
+      { href: '/blog/mahi-maarechet-ats-madrich', label: 'מה זה מערכת ATS ואיך היא עובדת? המדריך המלא למגייסים' },
       { href: '/blog/tochna-lechevrat-koach-adam', label: 'תוכנה לחברת כוח אדם: מה היא צריכה לעשות, ומה לבדוק לפני שבוחרים' },
       { href: '/blog/madadei-giyus-kpi-lehevrot-hasama', label: 'מדדי גיוס (KPI) למגייסים ולחברות השמה: 13 מדדים ונוסחאות' },
       { href: '/blog/maarechet-nihul-moamadim-lehevrot-hasama', label: 'מערכת לניהול מועמדים לחברות השמה: איך מנהלים מאגר שלא מתיישן' },
@@ -887,6 +890,12 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    related: [
+      { href: '/blog/maarechet-ats-crm-lehevrot-hasama', label: 'מערכת ATS ו-CRM לחברות השמה וכוח אדם: מה לבדוק לפני שבוחרים' },
+      { href: '/blog/maarechet-nihul-moamadim-lehevrot-hasama', label: 'מערכת לניהול מועמדים לחברות השמה: איך מנהלים מאגר שלא מתיישן' },
+      { href: '/blog/sinun-korot-chaim-ai-lemegaysim', label: 'איך לסנן קורות חיים מהר עם AI: מדריך למגייסים ולחברות השמה' },
+      { href: '/recruiters', label: 'HirO למשרדי השמה ולחברות כוח אדם' },
+    ],
   },
   {
     slug: 'ai-bagiyus-madrich-2026',
@@ -938,6 +947,12 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    related: [
+      { href: '/blog/sinun-korot-chaim-ai-lemegaysim', label: 'איך לסנן קורות חיים מהר עם AI: מדריך למגייסים ולחברות השמה' },
+      { href: '/blog/mahi-maarechet-ats-madrich', label: 'מה זה מערכת ATS ואיך היא עובדת? המדריך המלא למגייסים' },
+      { href: '/blog/giyus-muamadim-pasiviim-sourcing', label: 'איך מגיעים למועמדים שלא מחפשים עבודה בכלל (גיוס פסיבי)' },
+      { href: '/recruiters', label: 'HirO למשרדי השמה ולחברות כוח אדם' },
+    ],
   },
   {
     slug: 'giyus-muamadim-pasiviim-sourcing',
@@ -983,6 +998,12 @@ export const blogPosts: BlogPost[] = [
           'כבדו "לא" בפעם הראשונה — ואל תמחקו את הקשר, כי מועמד שלא רלוונטי היום עשוי להיות מדויק בעוד שנה',
         ],
       },
+    ],
+    related: [
+      { href: '/blog/ai-bagiyus-madrich-2026', label: 'AI בגיוס עובדים: איך בינה מלאכותית משנה את תהליך הגיוס' },
+      { href: '/blog/eich-lichtov-modaat-drushim', label: 'איך לכתוב מודעת דרושים: 4 מודעות לדוגמה, תבנית ומה אסור לכלול' },
+      { href: '/blog/maarechet-nihul-moamadim-lehevrot-hasama', label: 'מערכת לניהול מועמדים לחברות השמה: איך מנהלים מאגר שלא מתיישן' },
+      { href: '/recruiters', label: 'HirO למשרדי השמה ולחברות כוח אדם' },
     ],
   },
   {
@@ -1037,6 +1058,11 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    related: [
+      { href: '/blog/sochen-kariera-ai-mah-zeh', label: 'סוכן קריירה AI: איך זה עובד ולמה זה משנה את חיפוש העבודה שלך' },
+      { href: '/candidates', label: 'פרופיל קריירה חינמי ב-HirO' },
+      { href: '/jobs', label: 'משרות פתוחות' },
+    ],
   },
   {
     slug: 'sochen-kariera-ai-mah-zeh',
@@ -1085,6 +1111,11 @@ export const blogPosts: BlogPost[] = [
           'ההתחלה פשוטה: מעלים קורות חיים, ומהרגע הזה הסוכן מתחיל לעבוד ברקע. אין עלות למועמדים — המודל העסקי של פלטפורמות כאלה מבוסס בדרך כלל על הצד המגייס, כך שהשירות למועמד נשאר חינמי.',
         ],
       },
+    ],
+    related: [
+      { href: '/blog/kotvim-kv-chaim-sinun-ai-2026', label: 'איך לכתוב קורות חיים שעוברים סינון AI' },
+      { href: '/candidates', label: 'פרופיל קריירה חינמי ב-HirO' },
+      { href: '/jobs', label: 'משרות פתוחות' },
     ],
   },
 ]
