@@ -64,7 +64,7 @@ export default function RecruitersPage() {
             </h1>
             <div className={s.heroRow}>
               <p className="lede">
-                Hiro מדרגת את המאגר הקיים שלכם מול כל משרה פתוחה, לפי הקריטריונים והמשקלות שאתם קובעים,
+                HirO מדרגת את המאגר הקיים שלכם מול כל משרה פתוחה, לפי הקריטריונים והמשקלות שאתם קובעים,
                 ומשם עוברים לפנייה בלי לצאת מהמערכת.
               </p>
               <div className={s.ctas}>
@@ -113,7 +113,7 @@ export default function RecruitersPage() {
               </div>
               <div>
                 <p className="lede" style={{ marginBottom: '1.5rem' }}>
-                  משרד שמגייס הנהלת חשבונות לא מגייס כמו חברת הייטק. ב-Hiro בונים תבנית התאמה: בוחרים אילו קריטריונים נבדקים
+                  משרד שמגייס הנהלת חשבונות לא מגייס כמו חברת הייטק. ב-HirO בונים תבנית התאמה: בוחרים אילו קריטריונים נבדקים
                   ונותנים לכל אחד משקל. הציון הסופי משקף את הדרך שבה אתם מגייסים.
                 </p>
                 <ul className={s.featPoints}>
@@ -185,7 +185,7 @@ export default function RecruitersPage() {
             <div className={`${s.cta} reveal`}>
               <h2 id="rec-cta-h" className="display-l">בואו נריץ את Sonar על משרה שלכם.</h2>
               <div>
-                <p>ספרו לנו איך אתם מגייסים היום, ונראה לכם איך זה נראה ב-Hiro.</p>
+                <p>ספרו לנו איך אתם מגייסים היום, ונראה לכם איך זה נראה ב-HirO.</p>
                 <div className={s.ctas}>
                   <a href="/contact" className={`btn ${s.ctaBtn}`}>קבעו הדגמה <span className="arr" aria-hidden="true">←</span></a>
                   <a href="https://app.hiro.co.il" className={`btn btn-ghost ${s.ctaGhost}`}>כניסה למערכת</a>

@@ -10,7 +10,7 @@ export default function JobsError({ unstable_retry }: { error: Error & { digest?
       <div className="wrap">
         <div className={s.empty} role="alert">
           <b>לוח המשרות לא זמין כרגע.</b>
-          <p>אנחנו על זה. אפשר לנסות שוב בעוד דקה, או לפתוח פרופיל ב-Hiro ולקבל התראה כשתעלה משרה מתאימה.</p>
+          <p>אנחנו על זה. אפשר לנסות שוב בעוד דקה, או לפתוח פרופיל ב-HirO ולקבל התראה כשתעלה משרה מתאימה.</p>
           <div className={s.emptyCtas}>
             <button type="button" className="btn btn-ghost" onClick={() => unstable_retry()}>לנסות שוב</button>
             <Link href="/" className="btn btn-ghost">לדף הבית</Link>

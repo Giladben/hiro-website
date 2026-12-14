@@ -88,8 +88,8 @@ const FEATURES: IndexItem[] = [
   },
   {
     name: 'מעקב הגשות', aud: 'מועמדים',
-    one: 'כל ההגשות, גם אלה שמחוץ ל-Hiro.',
-    body: 'לוח אחד לכל ההגשות: דרך Hiro, לינקדאין, אתרי חברות או חברות השמה. סטטוסים, תזכורות וראיונות קרובים במקום אחד.',
+    one: 'כל ההגשות, גם אלה שמחוץ ל-HirO.',
+    body: 'לוח אחד לכל ההגשות: דרך HirO, לינקדאין, אתרי חברות או חברות השמה. סטטוסים, תזכורות וראיונות קרובים במקום אחד.',
     href: '/candidates#feature-tracker', linkLabel: 'על מעקב ההגשות',
   },
 ]
@@ -109,7 +109,7 @@ export default function Home() {
           <div className="wrap">
             <p className="kicker">מערכת גיוס · CRM · מרכז קריירה</p>
             <h1 id="hero-heading" className={`display-xl ${s.h1} ${s.h1Wide}`}>
-              Hiro מוצאת<br />
+              HirO מוצאת<br />
               <RotatingWords
                 className={s.accent}
                 words={['את המועמדת הנכונה.', 'את מי שפספסתם.', 'את מי שכבר במאגר.', 'את המשרה הבאה שלך.']}
@@ -153,7 +153,7 @@ export default function Home() {
           <div className="wrap">
             <div className={`${s.secHead} reveal`}>
               <h2 id="sides-heading" className="display-l" style={{ margin: 0 }}>פלטפורמה אחת.<br />שני צדדים של אותה שיחה.</h2>
-              <p className="lede">רוב הכלים בנויים לצד אחד. Hiro בנויה כך שמגייס ומועמד יסתכלו על אותה התאמה, כל אחד מהזווית שלו.</p>
+              <p className="lede">רוב הכלים בנויים לצד אחד. HirO בנויה כך שמגייס ומועמד יסתכלו על אותה התאמה, כל אחד מהזווית שלו.</p>
             </div>
             <div className={`${s.sides} reveal`}>
               <article className={s.side} aria-labelledby="side-rec">
@@ -169,7 +169,7 @@ export default function Home() {
               </article>
               <article className={`${s.side} ${s.sideInk}`} aria-labelledby="side-cand">
                 <span className={s.sideLabel}><span>02</span>למועמדים</span>
-                <h3 id="side-cand" className={s.sideTitle}>כל ההגשות שלך במקום אחד.<br />גם אלה שמחוץ ל-Hiro.</h3>
+                <h3 id="side-cand" className={s.sideTitle}>כל ההגשות שלך במקום אחד.<br />גם אלה שמחוץ ל-HirO.</h3>
                 <ul className={s.sideList}>
                   <li>סוכן קריירה <span>הזדמנויות ותזכורות</span></li>
                   <li>ריבוי פרופילים <span>כמה כיוונים, חשבון אחד</span></li>
@@ -187,7 +187,7 @@ export default function Home() {
           <div className="wrap reveal">
             <p className={s.manifesto}>
               <span>מילות מפתח מוצאות קורות חיים.</span><br />
-              Hiro מחפשת אנשים.
+              HirO מחפשת אנשים.
             </p>
             <p className={`lede ${s.manifestoNote}`}>
               חיפוש לפי מילים מפספס את מי שכתב &quot;הנהלת חשבונות&quot; במקום &quot;מנהלת חשבונות&quot;.
@@ -240,7 +240,7 @@ export default function Home() {
             <div className={`${s.cta} reveal`}>
               <h2 id="cta-heading" className="display-l">בואו נראה את זה על המשרות שלכם.</h2>
               <div>
-                <p>ספרו לנו איך אתם מגייסים היום, ונראה לכם איך זה נראה ב-Hiro.</p>
+                <p>ספרו לנו איך אתם מגייסים היום, ונראה לכם איך זה נראה ב-HirO.</p>
                 <div className={s.ctas}>
                   <a href="/contact" className={`btn ${s.ctaBtn}`}>קבעו הדגמה <span className="arr" aria-hidden="true">←</span></a>
                   <a href="/candidates" className={`btn btn-ghost ${s.ctaGhost}`}>מחפשים עבודה?</a>

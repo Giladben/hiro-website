@@ -51,9 +51,9 @@ export function Navbar() {
     <>
     <header role="banner" className={`nav ${scrolled || mobileOpen ? 'nav-solid' : ''}`}>
       <div className="nav-in">
-        <Link href="/" aria-label="Hiro, עמוד הבית" className="nav-logo">
+        <Link href="/" aria-label="HirO, עמוד הבית" className="nav-logo">
           {/* eslint-disable-next-line @next/next/no-img-element -- SVG logo */}
-          <img src={isDark ? '/images/hiro-lockup-reversed.svg' : '/images/hiro-lockup.svg'} alt="Hiro" width={81} height={34} />
+          <img src={isDark ? '/images/hiro-lockup-reversed.svg' : '/images/hiro-lockup.svg'} alt="HirO" width={81} height={34} />
         </Link>
 
         <nav aria-label="ניווט ראשי" className="nav-desktop">

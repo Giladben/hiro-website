@@ -58,7 +58,7 @@ function company(v: unknown): PublicCompany {
       displayName: str(o.displayName) ?? '',
       industry: str(o.industry),
       sizeRange: str(o.sizeRange),
-      publisher: { name: str(p.name) ?? 'Hiro', logoUrl: str(p.logoUrl), slug: str(p.slug) ?? '' },
+      publisher: { name: str(p.name) ?? 'HirO', logoUrl: str(p.logoUrl), slug: str(p.slug) ?? '' },
     }
   }
   return {

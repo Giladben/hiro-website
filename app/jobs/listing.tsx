@@ -77,7 +77,7 @@ export async function JobsListing({ q, tax }: { q: JobsQuery; tax: Taxonomy }) {
       <Navbar />
       <main id="main-content" tabIndex={-1} className={s.page}>
         {jobsSource === 'fixtures' && (
-          <p className={s.previewBanner} role="note">תצוגה מקדימה: המשרות בעמוד הזה הן נתוני דוגמה, עד לחיבור ה-API של Hiro.</p>
+          <p className={s.previewBanner} role="note">תצוגה מקדימה: המשרות בעמוד הזה הן נתוני דוגמה, עד לחיבור ה-API של HirO.</p>
         )}
         <SearchProvider>
           <header className={s.head}>
@@ -110,7 +110,7 @@ export async function JobsListing({ q, tax }: { q: JobsQuery; tax: Taxonomy }) {
                 ) : (
                   <div className={s.empty}>
                     <b>אין כרגע משרות שמתאימות לכל הסינונים.</b>
-                    <p>אפשר להסיר חלק מהסינונים, או לפתוח פרופיל ב-Hiro ולקבל התראה כשתעלה משרה מתאימה.</p>
+                    <p>אפשר להסיר חלק מהסינונים, או לפתוח פרופיל ב-HirO ולקבל התראה כשתעלה משרה מתאימה.</p>
                     <div className={s.emptyCtas}>
                       <Link href="/jobs" className="btn btn-ghost">ניקוי החיפוש</Link>
                       <a href="https://app.hiro.co.il/candidate-portal/signup" className="btn btn-primary">פתיחת פרופיל בחינם</a>
@@ -124,7 +124,7 @@ export async function JobsListing({ q, tax }: { q: JobsQuery; tax: Taxonomy }) {
               <aside className={s.profileCta}>
                 <div>
                   <b>לא מוצאים? שהמשרות ימצאו אתכם.</b>
-                  <p>פרופיל ב-Hiro נראה למגייסים שמחפשים בדיוק אתכם, ומרכז את כל ההגשות שלכם במקום אחד.</p>
+                  <p>פרופיל ב-HirO נראה למגייסים שמחפשים בדיוק אתכם, ומרכז את כל ההגשות שלכם במקום אחד.</p>
                 </div>
                 <a href="https://app.hiro.co.il/candidate-portal/signup" className="btn btn-primary">פתיחת פרופיל בחינם <span className="arr" aria-hidden="true">←</span></a>
               </aside>

@@ -27,7 +27,7 @@ const FEATURES: IndexItem[] = [
   {
     id: 'feature-tracker', name: 'מעקב הגשות', aud: 'לוח אחד',
     one: 'כל ההגשות, מכל מקור.',
-    body: 'הגשות דרך Hiro, לינקדאין, אתרי חברות או חברות השמה, כולן בלוח אחד. רואים באיזה שלב כל תהליך, מתי הראיון הבא, ומה מחכה לתשובה.',
+    body: 'הגשות דרך HirO, לינקדאין, אתרי חברות או חברות השמה, כולן בלוח אחד. רואים באיזה שלב כל תהליך, מתי הראיון הבא, ומה מחכה לתשובה.',
   },
   {
     id: 'feature-multi-persona', name: 'ריבוי פרופילים', aud: 'חשבון אחד',
@@ -42,7 +42,7 @@ const FEATURES: IndexItem[] = [
   {
     id: 'feature-sync', name: 'פרופיל חי', aud: 'מול מגייסים',
     one: 'עדכנת קורות חיים? המגייסים רואים את הגרסה החדשה.',
-    body: 'מגייסים שעובדים איתך דרך Hiro תמיד רואים את הפרופיל העדכני, בלי לשלוח קובץ מחדש לכל אחד מהם.',
+    body: 'מגייסים שעובדים איתך דרך HirO תמיד רואים את הפרופיל העדכני, בלי לשלוח קובץ מחדש לכל אחד מהם.',
   },
 ]
 
@@ -71,7 +71,7 @@ export default function CandidatesPage() {
             </h1>
             <div className={s.heroRow}>
               <p className="lede">
-                עשרים הגשות, שלושה אתרים ושתי חברות השמה. Hiro מרכזת את כל חיפוש העבודה בלוח אחד,
+                עשרים הגשות, שלושה אתרים ושתי חברות השמה. HirO מרכזת את כל חיפוש העבודה בלוח אחד,
                 ונותנת לך לנהל יותר מכיוון מקצועי אחד בלי לבלבל בין הגרסאות.
               </p>
               <div className={s.ctas}>
@@ -83,7 +83,7 @@ export default function CandidatesPage() {
           </div>
         </section>
 
-        <section className={s.sectionTight} aria-label="למה Hiro">
+        <section className={s.sectionTight} aria-label="למה HirO">
           <div className="wrap reveal">
             <p className={s.manifesto}>
               <span>שלחת קורות חיים ולא שמעת כלום.</span><br />

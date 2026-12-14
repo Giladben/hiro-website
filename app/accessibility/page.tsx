@@ -4,7 +4,7 @@ import { LegalPage, type LegalSection } from '@/components/legal/LegalPage'
 export const metadata: Metadata = {
   title: 'הצהרת נגישות',
   alternates: { canonical: '/accessibility' },
-  description: 'הצהרת הנגישות של פלטפורמת Hiro — התאמות הנגישות שבוצעו באתר, התקנים הרלוונטיים ואפשרויות פנייה.',
+  description: 'הצהרת הנגישות של פלטפורמת HirO — התאמות הנגישות שבוצעו באתר, התקנים הרלוונטיים ואפשרויות פנייה.',
 }
 
 const sections: LegalSection[] = [

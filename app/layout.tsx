@@ -17,7 +17,7 @@ const heebo = Heebo({
 
 const SITE_URL = 'https://hiro.co.il'
 const SITE_TITLE = 'HirO | מערכת גיוס ו-CRM למשרדי השמה ומגייסים'
-const SITE_DESCRIPTION = 'Hiro היא מערכת גיוס ו-CRM למגייסים ולמשרדי השמה, ומרכז קריירה אישי למועמדים. תבנית התאמה שאתם מגדירים, Job Sonar שסורק את המאגר שלכם, ותקשורת בתפוצה מתוך המערכת.'
+const SITE_DESCRIPTION = 'HirO היא מערכת גיוס ו-CRM למגייסים ולמשרדי השמה, ומרכז קריירה אישי למועמדים. תבנית התאמה שאתם מגדירים, Job Sonar שסורק את המאגר שלכם, ותקשורת בתפוצה מתוך המערכת.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

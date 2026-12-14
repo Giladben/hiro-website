@@ -257,13 +257,13 @@ export function OutreachScene({ p }: SceneProps) {
 
 type App = { role: string; org: string; via: string }
 const PERSONA_A: App[] = [
-  { role: 'מנהלת חשבונות סוג 3', org: 'ברק ושות׳ רו״ח', via: 'דרך Hiro' },
+  { role: 'מנהלת חשבונות סוג 3', org: 'ברק ושות׳ רו״ח', via: 'דרך HirO' },
   { role: 'חשבת שכר', org: 'לוגיטק פתרונות', via: 'לינקדאין' },
   { role: 'מנהלת חשבונות ראשית', org: 'גל-אור נכסים', via: 'אתר החברה' },
   { role: 'מנהלת חשבונות', org: 'מרכז רפואי השרון', via: 'חברת השמה' },
 ]
 const PERSONA_B: App[] = [
-  { role: 'מנהלת גבייה', org: 'אלון תקשורת', via: 'דרך Hiro' },
+  { role: 'מנהלת גבייה', org: 'אלון תקשורת', via: 'דרך HirO' },
   { role: 'אחראית גבייה ולקוחות', org: 'פז-רון לוגיסטיקה', via: 'אתר החברה' },
 ]
 
