@@ -146,7 +146,7 @@ export default async function JobPage({ params }: Props) {
       <Navbar />
       <ViewBeacon jobId={job.id} />
       <main id="main-content" tabIndex={-1} className={s.page}>
-        {jobsSource === 'fixtures' && <p className={s.previewBanner} role="note">תצוגה מקדימה: משרת דוגמה, עד לחיבור ה-API של Hiro.</p>}
+        {jobsSource === 'fixtures' && <p className={s.previewBanner} role="note">תצוגה מקדימה: משרת דוגמה, עד לחיבור ה-API של HirO.</p>}
         <div className="wrap">
           <nav aria-label="פירורי לחם" className={s.crumbs}>
             <ol>

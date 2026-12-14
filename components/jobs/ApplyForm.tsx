@@ -58,7 +58,7 @@ export function ApplyForm({ jobId, jobTitle, apply }: { jobId: string; jobTitle:
         {state.hasVideo && <p>יישלח אליך קישור להשלמת שאלות הווידאו של המשרה באזור האישי. כדאי להשלים אותן כדי שהמועמדות תהיה מלאה.</p>}
         <p className={s.applyUpsell}>
           רוצה לראות את הסטטוס של כל ההגשות שלך במקום אחד?{' '}
-          <a className="link-u" href="https://app.hiro.co.il">לאזור האישי ב-Hiro</a>
+          <a className="link-u" href="https://app.hiro.co.il">לאזור האישי ב-HirO</a>
         </p>
       </div>
     )
