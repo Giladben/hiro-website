@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Frank_Ruhl_Libre, Heebo } from 'next/font/google'
 import './globals.css'
 import { Providers } from './providers'
+import { SiteTracking } from '@/components/SiteTracking'
 
 const frank = Frank_Ruhl_Libre({
   subsets: ['hebrew', 'latin'],
@@ -109,6 +110,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <Providers>
           {children}
+          <SiteTracking />
         </Providers>
       </body>
     </html>
