@@ -1,3 +1,5 @@
+import { ConsentSettingsLink } from './SiteTracking'
+
 const cols = [
   { title: 'המוצר', items: [
     { href: '/why-hiro', label: 'למה HirO' },
@@ -42,6 +44,7 @@ export function Footer() {
         </div>
         <div className="ft-bottom">
           <span>© {new Date().getFullYear()} HirO. כל הזכויות שמורות.</span>
+          <ConsentSettingsLink />
           <span>נבנה בישראל</span>
         </div>
       </div>
@@ -55,6 +58,8 @@ export function Footer() {
         .ft ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .7rem; }
         .ft ul a { color: #A6A2B3; text-decoration: none; font-size: .92rem; transition: color .2s; }
         .ft ul a:hover { color: #F2F0EA; }
+        .ft-linkbtn { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; }
+        .ft-linkbtn:hover { color: #F2F0EA; }
         .ft-bottom { border-top: 1px solid #2A2833; padding-top: 1.75rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .82rem; }
         @media (max-width: 860px) {
           .ft-top { grid-template-columns: 1fr 1fr; }
