@@ -8,7 +8,7 @@ const cols = [
     { href: '/recruiters#feature-ai-match', label: 'תבנית התאמה' },
     { href: '/candidates#feature-tracker', label: 'מעקב הגשות' },
   ] },
-  { title: 'Hiro', items: [
+  { title: 'HirO', items: [
     { href: '/our-story', label: 'הסיפור שלנו' },
     { href: '/blog', label: 'בלוג' },
     { href: '/contact', label: 'צור קשר' },
@@ -28,7 +28,7 @@ export function Footer() {
         <div className="ft-top">
           <div className="ft-brand">
             {/* eslint-disable-next-line @next/next/no-img-element -- SVG logo */}
-            <img src="/images/hiro-lockup-reversed.svg" alt="Hiro" width={81} height={34} />
+            <img src="/images/hiro-lockup-reversed.svg" alt="HirO" width={81} height={34} />
             <p>מערכת גיוס ו-CRM למגייסים ולמשרדי השמה, ומרכז קריירה אישי למועמדים.</p>
           </div>
           {cols.map(col => (
@@ -41,7 +41,7 @@ export function Footer() {
           ))}
         </div>
         <div className="ft-bottom">
-          <span>© {new Date().getFullYear()} Hiro. כל הזכויות שמורות.</span>
+          <span>© {new Date().getFullYear()} HirO. כל הזכויות שמורות.</span>
           <span>נבנה בישראל</span>
         </div>
       </div>

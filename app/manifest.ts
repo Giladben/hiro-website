@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Hiro — פלטפורמת הגיוס החכמה',
-    short_name: 'Hiro',
-    description: 'Hiro מחברת בין מגייסים למועמדים באמצעות AI סמנטי, Job Sonar וסוכן קריירה אישי.',
+    name: 'HirO — פלטפורמת הגיוס החכמה',
+    short_name: 'HirO',
+    description: 'HirO מחברת בין מגייסים למועמדים באמצעות AI סמנטי, Job Sonar וסוכן קריירה אישי.',
     start_url: '/',
     display: 'standalone',
     lang: 'he',

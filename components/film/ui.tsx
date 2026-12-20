@@ -66,7 +66,7 @@ export function AppChrome({ crumb, active = 1, children }: { crumb: string; acti
       </aside>
       <div className={s.appMain}>
         <div className={s.topbar}>
-          <span className={s.crumb}><span>Hiro</span><span className={s.crumbSep}>‹</span><b>{crumb}</b></span>
+          <span className={s.crumb}><span>HirO</span><span className={s.crumbSep}>‹</span><b>{crumb}</b></span>
           <span className={s.topIcons}><i /><i /><i /><span className={s.me}>ג</span></span>
         </div>
         <div className={s.canvas}>{children}</div>

@@ -4,7 +4,7 @@ import { LegalPage, type LegalSection } from '@/components/legal/LegalPage'
 export const metadata: Metadata = {
   title: 'תנאי שימוש',
   alternates: { canonical: '/terms' },
-  description: 'תנאי השימוש בפלטפורמת Hiro — עבור מגייסים ומועמדים כאחד.',
+  description: 'תנאי השימוש בפלטפורמת HirO — עבור מגייסים ומועמדים כאחד.',
 }
 
 const sections: LegalSection[] = [
