@@ -114,6 +114,25 @@ export function BlogLayout({ post }: { post: BlogPost }) {
               </section>
             )}
 
+            {/* Sources: external pages the post's facts come from */}
+            {post.sources && post.sources.length > 0 && (
+              <section aria-labelledby="post-sources-h" style={{ marginBottom: '2rem' }}>
+                <h2 id="post-sources-h" style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text)', marginBottom: '0.6rem' }}>
+                  מקורות
+                </h2>
+                {post.sourcesNote && (
+                  <p style={{ fontSize: '0.92rem', color: 'var(--text2)', lineHeight: 1.7, margin: '0 0 0.5rem' }}>{post.sourcesNote}</p>
+                )}
+                <ul style={{ paddingInlineStart: '1.2rem', margin: 0, display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.92rem', color: 'var(--text2)' }}>
+                  {post.sources.map(src => (
+                    <li key={src.url}>
+                      <a className="link-u" href={src.url} target="_blank" rel="noopener noreferrer" dir="auto">{src.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             {/* Related reading: internal links */}
             {post.related && post.related.length > 0 && (
               <nav aria-labelledby="post-related-h" style={{ marginBottom: '1.5rem' }}>
