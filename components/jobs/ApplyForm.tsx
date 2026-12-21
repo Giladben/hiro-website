@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 import type { ApplyConfig } from '@/lib/jobs/types'
+import { attribution, track } from '@/lib/tracking'
 import s from './jobs.module.css'
 
 type State =
@@ -88,13 +89,18 @@ export function ApplyForm({ jobId, jobTitle, apply }: { jobId: string; jobTitle:
     fd.set('optIns', JSON.stringify({ otherJobs: fd.get('optOtherJobs') === 'on', candidatePool: fd.get('optPool') === 'on' }))
     fd.delete('optOtherJobs')
     fd.delete('optPool')
-    const utm = Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => k.startsWith('utm_')))
+    // utm_* and fbclid, from this page's address or from where the visit started (e.g. an ad to /jobs)
+    const utm = attribution()
     if (Object.keys(utm).length) fd.set('utm', JSON.stringify(utm))
 
     setState({ kind: 'sending' })
     try {
       const res = await fetch(`/api/jobs/${encodeURIComponent(jobId)}/apply`, { method: 'POST', body: fd })
-      if (res.ok) { setState({ kind: 'done', hasVideo: videoQuestions.length > 0 }); return }
+      if (res.ok) {
+        track('Lead', { content_ids: [jobId], content_type: 'job' })
+        setState({ kind: 'done', hasVideo: videoQuestions.length > 0 })
+        return
+      }
       const body = await res.json().catch(() => ({})) as { code?: string; message?: string; field?: string }
       if (res.status === 410 || body.code === 'JOB_CLOSED') { setState({ kind: 'closed' }); return }
       if (res.status === 409 || body.code === 'ALREADY_APPLIED') {
