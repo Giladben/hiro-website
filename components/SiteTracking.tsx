@@ -21,6 +21,8 @@ function loadPixel(id: string) {
   s.async = true
   s.src = 'https://connect.facebook.net/en_US/fbevents.js'
   document.head.appendChild(s)
+  // No automatic button/form scraping (it could pick up the apply form's name, phone and email)
+  fbq('set', 'autoConfig', false, id)
   fbq('init', id)
 }
 

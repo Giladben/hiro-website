@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 import type { ApplyConfig } from '@/lib/jobs/types'
-import { attribution, track } from '@/lib/tracking'
+import { track, utmForHiro } from '@/lib/tracking'
 import s from './jobs.module.css'
 
 type State =
@@ -89,8 +89,8 @@ export function ApplyForm({ jobId, jobTitle, apply }: { jobId: string; jobTitle:
     fd.set('optIns', JSON.stringify({ otherJobs: fd.get('optOtherJobs') === 'on', candidatePool: fd.get('optPool') === 'on' }))
     fd.delete('optOtherJobs')
     fd.delete('optPool')
-    // utm_* and fbclid, from this page's address or from where the visit started (e.g. an ad to /jobs)
-    const utm = attribution()
+    // utm_*, from this page's address or from where the visit started (e.g. an ad to /jobs)
+    const utm = utmForHiro()
     if (Object.keys(utm).length) fd.set('utm', JSON.stringify(utm))
 
     setState({ kind: 'sending' })

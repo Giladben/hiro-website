@@ -25,6 +25,11 @@ export function attribution(): Record<string, string> {
   }
 }
 
+/** The visit's utm_* only: the HirO API defines utm as utm_source, utm_medium and utm_campaign. */
+export function utmForHiro(): Record<string, string> {
+  return Object.fromEntries(Object.entries(attribution()).filter(([k]) => k.startsWith('utm_')))
+}
+
 export type Consent = 'granted' | 'denied' | null
 
 export function readConsent(): Consent {
