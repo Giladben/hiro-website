@@ -44,6 +44,7 @@ export function Footer() {
           <span>© {new Date().getFullYear()} HirO. כל הזכויות שמורות.</span>
           <span>נבנה בישראל</span>
         </div>
+        <p className="ft-legal">HirO מופעלת על ידי בן חיים שרית (מימד אנושי), עוסק מורשה, ההגנה 37, נתיבות. ליצירת קשר: <a href="mailto:info@hiro.co.il">info@hiro.co.il</a></p>
       </div>
       <style>{`
         .ft { background: #0F0E14; color: #A6A2B3; padding: 5rem 0 2rem; margin-top: 4rem; }
@@ -56,6 +57,9 @@ export function Footer() {
         .ft ul a { color: #A6A2B3; text-decoration: none; font-size: .92rem; transition: color .2s; }
         .ft ul a:hover { color: #F2F0EA; }
         .ft-bottom { border-top: 1px solid #2A2833; padding-top: 1.75rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .82rem; }
+        .ft-legal { margin: 1rem 0 0; font-size: .75rem; line-height: 1.6; text-align: right; }
+        .ft-legal a { color: inherit; }
+        .ft-legal a:hover { color: #F2F0EA; }
         @media (max-width: 860px) {
           .ft-top { grid-template-columns: 1fr 1fr; }
           .ft-brand { grid-column: 1 / -1; }
