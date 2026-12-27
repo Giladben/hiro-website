@@ -11,6 +11,7 @@ import { ShareButtons } from '@/components/jobs/ShareButtons'
 import { ViewBeacon } from '@/components/jobs/ViewBeacon'
 import { companyName, formatSalary, isNoExperience, isolateRanges, labelsFrom, locationLabel, timeAgo } from '@/lib/jobs/labels'
 import { toHref } from '@/lib/jobs/query'
+import { canMarkUpJobPosting } from '@/lib/jobs/posting'
 import { plainText, sanitizeJobHtml } from '@/lib/jobs/sanitize'
 import { getJob, getSimilar, getTaxonomy, jobsEnabled, jobsSource } from '@/lib/jobs/source'
 import type { JobDetail } from '@/lib/jobs/types'
@@ -139,7 +140,7 @@ export default async function JobPage({ params }: Props) {
 
   return (
     <>
-      {!closed && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jobPostingLd(job) }} />}
+      {!closed && canMarkUpJobPosting(job) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jobPostingLd(job) }} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbLd(job) }} />
       <a href="#apply" className="skip-link">דלג להגשת מועמדות</a>
       <AccessibilityWidget />

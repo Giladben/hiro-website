@@ -1,6 +1,7 @@
 import { FIXTURE_JOBS, fixtureTaxonomy } from './fixtures'
 import { labelsFrom } from './labels'
 import { toDetail, toPage, toSummary as apiSummary, toTaxonomy } from './adapter'
+import { withRetry } from './retry'
 import type { FacetKey, FacetValue, JobDetail, JobSummary, JobsPage, JobsQuery, Taxonomy } from './types'
 
 /**
@@ -21,10 +22,12 @@ const REVALIDATE = 300
 
 async function api<T>(path: string, params?: URLSearchParams): Promise<T | null> {
   const url = `${API}/api/public/v1${path}${params && [...params].length ? `?${params}` : ''}`
-  const res = await fetch(url, {
-    headers: { 'X-Hiro-Site-Key': KEY!, Accept: 'application/json' },
+  // One more try on a network error or 5xx: a brief API hiccup shouldn't become a 5xx page for Google
+  // (the retry carries an extra header so Next's per-render memo doesn't hand back the failed answer)
+  const res = await withRetry(n => fetch(url, {
+    headers: { 'X-Hiro-Site-Key': KEY!, Accept: 'application/json', ...(n > 0 && { 'X-Hiro-Retry': String(n) }) },
     next: { revalidate: REVALIDATE, tags: [JOBS_TAG] },
-  })
+  }))
   if (res.status === 404 || res.status === 410) return null
   if (!res.ok) throw new Error(`Hiro jobs API ${res.status} on ${path}`)
   return res.json() as Promise<T>
