@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { takeContactSlot } from '@/lib/contact-limit'
 
 // Contact form → email, sent server-side through Resend's HTTP API (no SDK needed).
 // Env: RESEND_API_KEY (required), CONTACT_TO (default info@hiro.co.il),
@@ -36,6 +37,13 @@ export async function POST(req: Request) {
   if (!key) {
     console.error('contact: RESEND_API_KEY is not set, inquiry not sent')
     return NextResponse.json({ code: 'NOT_CONFIGURED' }, { status: 503 })
+  }
+
+  // Vercel writes this header itself, so a visitor cannot fake it
+  const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim()
+  if (!takeContactSlot(ip)) {
+    console.warn('contact: hourly limit reached, not sent')
+    return NextResponse.json({ code: 'RATE_LIMITED', message: 'נשלחו הרבה פניות. אפשר לנסות שוב בעוד שעה, או לכתוב לנו ישירות למייל.' }, { status: 429 })
   }
 
   const text = [

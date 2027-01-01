@@ -53,7 +53,7 @@ export function ContactPageClient() {
         return
       }
       const reply = await res.json().catch(() => ({})) as { code?: string; message?: string }
-      setError(res.status === 422 && reply.message ? reply.message : '')
+      setError((res.status === 422 || res.status === 429) && reply.message ? reply.message : '')
       setStatus('error')
     } catch {
       setError('')
